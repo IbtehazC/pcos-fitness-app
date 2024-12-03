@@ -1,8 +1,14 @@
 import { Box, Container, Typography, Button, Card, CardContent } from '@mui/material';
 import { useAuth } from '../contexts/AuthContext';
+import { OnboardingFlow } from '../components/profile/OnboardingFlow';
 
 export const Dashboard = () => {
   const { currentUser, userProfile, logout } = useAuth();
+
+  // Show onboarding flow if not completed
+  if (!userProfile?.onboardingCompleted) {
+    return <OnboardingFlow />;
+  }
 
   return (
     <Container maxWidth="md">
@@ -15,22 +21,6 @@ export const Dashboard = () => {
             Sign Out
           </Button>
         </Box>
-
-        {!userProfile?.onboardingCompleted && (
-          <Card sx={{ mb: 4, bgcolor: 'primary.light', color: 'primary.contrastText' }}>
-            <CardContent>
-              <Typography variant="h5" gutterBottom>
-                Complete Your Profile
-              </Typography>
-              <Typography variant="body1" sx={{ mb: 2 }}>
-                Let's personalize your PCOS fitness journey with a quick questionnaire.
-              </Typography>
-              <Button variant="contained" color="secondary">
-                Start Onboarding
-              </Button>
-            </CardContent>
-          </Card>
-        )}
 
         <Typography variant="h4" gutterBottom>
           Your PCOS Fitness Dashboard
