@@ -1,13 +1,33 @@
+import { useState } from 'react';
 import { Box, Container, Typography, Button, Card, CardContent } from '@mui/material';
 import { useAuth } from '../contexts/AuthContext';
 import { OnboardingFlow } from '../components/profile/OnboardingFlow';
+import { WorkoutGenerator } from '../components/workout/WorkoutGenerator';
 
 export const Dashboard = () => {
   const { currentUser, userProfile, logout } = useAuth();
+  const [showWorkoutGenerator, setShowWorkoutGenerator] = useState(false);
 
   // Show onboarding flow if not completed
   if (!userProfile?.onboardingCompleted) {
     return <OnboardingFlow />;
+  }
+
+  if (showWorkoutGenerator) {
+    return (
+      <Container maxWidth="lg">
+        <Box sx={{ py: 4 }}>
+          <Button 
+            variant="outlined" 
+            onClick={() => setShowWorkoutGenerator(false)}
+            sx={{ mb: 3 }}
+          >
+            ← Back to Dashboard
+          </Button>
+          <WorkoutGenerator />
+        </Box>
+      </Container>
+    );
   }
 
   return (
@@ -38,7 +58,12 @@ export const Dashboard = () => {
               <Typography variant="body2" color="text.secondary">
                 No workout scheduled yet. Let's get started!
               </Typography>
-              <Button variant="contained" sx={{ mt: 2 }} fullWidth>
+              <Button 
+                variant="contained" 
+                sx={{ mt: 2 }} 
+                fullWidth
+                onClick={() => setShowWorkoutGenerator(true)}
+              >
                 Generate Workout
               </Button>
             </CardContent>

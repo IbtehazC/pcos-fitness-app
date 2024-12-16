@@ -5,6 +5,7 @@ import { theme } from './theme';
 import { useAuth } from './contexts/AuthContext';
 import { AuthPage } from './pages/AuthPage';
 import { Dashboard } from './pages/Dashboard';
+import { ExerciseLibrary } from './pages/ExerciseLibrary';
 
 function App() {
   const { currentUser } = useAuth();
@@ -24,6 +25,10 @@ function App() {
         <Route 
           path="/dashboard" 
           element={currentUser ? <Dashboard /> : <AuthPage />} 
+        />
+        <Route 
+          path="/exercises" 
+          element={currentUser ? <ExerciseLibrary /> : <AuthPage />} 
         />
       </Routes>
     </ThemeProvider>
