@@ -6,6 +6,7 @@ import { useAuth } from './contexts/AuthContext';
 import { AuthPage } from './pages/AuthPage';
 import { Dashboard } from './pages/Dashboard';
 import { ExerciseLibrary } from './pages/ExerciseLibrary';
+import { Layout } from './components/layout/Layout';
 
 function App() {
   const { currentUser } = useAuth();
@@ -13,24 +14,26 @@ function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <Routes>
-        <Route 
-          path="/" 
-          element={currentUser ? <Dashboard /> : <AuthPage />} 
-        />
-        <Route 
-          path="/auth" 
-          element={<AuthPage />} 
-        />
-        <Route 
-          path="/dashboard" 
-          element={currentUser ? <Dashboard /> : <AuthPage />} 
-        />
-        <Route 
-          path="/exercises" 
-          element={currentUser ? <ExerciseLibrary /> : <AuthPage />} 
-        />
-      </Routes>
+      <Layout>
+        <Routes>
+          <Route 
+            path="/" 
+            element={currentUser ? <Dashboard /> : <AuthPage />} 
+          />
+          <Route 
+            path="/auth" 
+            element={<AuthPage />} 
+          />
+          <Route 
+            path="/dashboard" 
+            element={currentUser ? <Dashboard /> : <AuthPage />} 
+          />
+          <Route 
+            path="/exercises" 
+            element={currentUser ? <ExerciseLibrary /> : <AuthPage />} 
+          />
+        </Routes>
+      </Layout>
     </ThemeProvider>
   )
 }
