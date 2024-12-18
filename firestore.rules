@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users can only access their own profile data
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      
+      // Allow reading specific fields for app functionality
+      allow read: if request.auth != null && 
+        resource.data.keys().hasOnly(['fitnessExperience', 'goals']);
+    }
+    
+    // Workouts are user-specific
+    match /workouts/{workoutId} {
+      allow read, write, create, delete: if request.auth != null && 
+        (resource == null || request.auth.uid == resource.data.userId);
+    }
+    
+    // Food logs are user-specific
+    match /foodLogs/{logId} {
+      allow read, write, create, delete: if request.auth != null && 
+        (resource == null || request.auth.uid == resource.data.userId);
+    }
+    
+    // Progress logs are user-specific
+    match /progressLogs/{logId} {
+      allow read, write, create, delete: if request.auth != null && 
+        (resource == null || request.auth.uid == resource.data.userId);
+    }
+    
+    // Exercise library is read-only for all authenticated users
+    match /exercises/{exerciseId} {
+      allow read: if request.auth != null;
+      allow write: if false; // Only admins can modify exercises (via admin SDK)
+    }
+    
+    // Food database is read-only for all authenticated users
+    match /foods/{foodId} {
+      allow read: if request.auth != null;
+      allow write: if false; // Only admins can modify foods (via admin SDK)
+    }
+    
+    // AI chat history is user-specific
+    match /aiChats/{chatId} {
+      allow read, write, create, delete: if request.auth != null && 
+        (resource == null || request.auth.uid == resource.data.userId);
+    }
+    
+    // App analytics and feedback (optional)
+    match /analytics/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
