@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Box, Container, Typography, Button, Card, CardContent } from '@mui/material';
 import { useAuth } from '../contexts/AuthContext';
 import { OnboardingFlow } from '../components/profile/OnboardingFlow';
@@ -7,6 +8,7 @@ import { WorkoutGenerator } from '../components/workout/WorkoutGenerator';
 export const Dashboard = () => {
   const { currentUser, userProfile, logout } = useAuth();
   const [showWorkoutGenerator, setShowWorkoutGenerator] = useState(false);
+  const navigate = useNavigate();
 
   // Show onboarding flow if not completed
   if (!userProfile?.onboardingCompleted) {
@@ -77,7 +79,12 @@ export const Dashboard = () => {
               <Typography variant="body2" color="text.secondary">
                 Log your meals and track your PCOS-friendly nutrition.
               </Typography>
-              <Button variant="contained" sx={{ mt: 2 }} fullWidth>
+              <Button 
+                variant="contained" 
+                sx={{ mt: 2 }} 
+                fullWidth
+                onClick={() => navigate('/nutrition')}
+              >
                 Log Food
               </Button>
             </CardContent>
@@ -91,7 +98,12 @@ export const Dashboard = () => {
               <Typography variant="body2" color="text.secondary">
                 Monitor your weight, measurements, and symptoms.
               </Typography>
-              <Button variant="contained" sx={{ mt: 2 }} fullWidth>
+              <Button 
+                variant="contained" 
+                sx={{ mt: 2 }} 
+                fullWidth
+                onClick={() => navigate('/progress')}
+              >
                 Log Progress
               </Button>
             </CardContent>
