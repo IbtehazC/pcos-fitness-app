@@ -7,6 +7,7 @@ import { AuthPage } from './pages/AuthPage';
 import { Dashboard } from './pages/Dashboard';
 import { ExerciseLibrary } from './pages/ExerciseLibrary';
 import { NutritionPage } from './pages/NutritionPage';
+import { ProgressPage } from './pages/ProgressPage';
 import { Layout } from './components/layout/Layout';
 
 function App() {
@@ -36,6 +37,10 @@ function App() {
           <Route 
             path="/nutrition" 
             element={currentUser ? <NutritionPage /> : <AuthPage />} 
+          />
+          <Route 
+            path="/progress" 
+            element={currentUser ? <ProgressPage /> : <AuthPage />} 
           />
         </Routes>
       </Layout>
