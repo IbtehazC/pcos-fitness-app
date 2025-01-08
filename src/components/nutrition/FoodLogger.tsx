@@ -27,12 +27,11 @@ import {
   Delete,
   Restaurant,
   LocalDining,
-  Breakfast,
   LunchDining,
 } from '@mui/icons-material';
 import { pcosFood, searchFoods, getRecommendedFoods } from '../../data/foods';
 import { useAuth } from '../../contexts/AuthContext';
-import { FoodItem, Meal, FoodEntry } from '../../types';
+import type { FoodItem, Meal, FoodEntry } from '../../types';
 
 interface FoodLoggerProps {
   selectedDate: Date;
@@ -117,7 +116,7 @@ export const FoodLogger = ({ selectedDate, onMealAdded }: FoodLoggerProps) => {
 
   const getMealIcon = (type: string) => {
     switch (type) {
-      case 'breakfast': return <Breakfast />;
+      case 'breakfast': return <LunchDining />;
       case 'lunch': return <LunchDining />;
       case 'dinner': return <Restaurant />;
       case 'snack': return <LocalDining />;
