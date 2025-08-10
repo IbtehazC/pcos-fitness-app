@@ -1,35 +1,31 @@
 import { ThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
-import { Box, Container, Typography } from '@mui/material';
+import { Routes, Route } from 'react-router-dom';
 import { theme } from './theme';
+import { useAuth } from './contexts/AuthContext';
+import { AuthPage } from './pages/AuthPage';
+import { Dashboard } from './pages/Dashboard';
 
 function App() {
+  const { currentUser } = useAuth();
+
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <Container maxWidth="sm">
-        <Box
-          sx={{
-            minHeight: '100vh',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            textAlign: 'center',
-            py: 3,
-          }}
-        >
-          <Typography variant="h1" color="primary" gutterBottom>
-            PCOS Fitness
-          </Typography>
-          <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
-            Your personalized health and fitness companion for PCOS management
-          </Typography>
-          <Typography variant="body2" color="text.secondary">
-            Coming soon: Authentication, workouts, nutrition tracking, and more!
-          </Typography>
-        </Box>
-      </Container>
+      <Routes>
+        <Route 
+          path="/" 
+          element={currentUser ? <Dashboard /> : <AuthPage />} 
+        />
+        <Route 
+          path="/auth" 
+          element={<AuthPage />} 
+        />
+        <Route 
+          path="/dashboard" 
+          element={currentUser ? <Dashboard /> : <AuthPage />} 
+        />
+      </Routes>
     </ThemeProvider>
   )
 }
